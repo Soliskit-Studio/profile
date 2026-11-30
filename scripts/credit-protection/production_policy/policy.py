@@ -12,7 +12,7 @@ REQUIRED_IDENT = (REQUIRED_NAME, REQUIRED_EMAIL)
 REQUIRED_SECTIONS = ("Why:", "How:", "Tags:")
 
 # Formatting compatibility only; every object still gets credit/identity checks.
-TARGET_REPOSITORY = "soliskit/profile-clean"
+TARGET_REPOSITORY = "soliskit/profile"
 TARGET_REPOSITORY_ID = 1466853068
 HISTORICAL_FORMAT_OBJECTS = frozenset(
     (
