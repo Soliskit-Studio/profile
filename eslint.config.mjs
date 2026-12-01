@@ -25,11 +25,25 @@ export default defineConfig(
   },
   {
     languageOptions: {
-      parserOptions: { ecmaFeatures: { jsx: true } },
-      globals: { ...globals.node, ...globals.browser }
+      parserOptions: { ecmaFeatures: { jsx: true } }
     },
     linterOptions: {
       reportUnusedDisableDirectives: true
+    }
+  },
+  {
+    // Config, tooling and test files run in Node.
+    files: ['*.{js,mjs}', 'tests/**/*.mjs'],
+    languageOptions: {
+      globals: { ...globals.node }
+    }
+  },
+  {
+    // Page and component code renders in the browser, so it gets the
+    // browser globals instead of the Node ones.
+    files: ['components/**/*.js', 'pages/**/*.js'],
+    languageOptions: {
+      globals: { ...globals.browser }
     }
   }
 )
