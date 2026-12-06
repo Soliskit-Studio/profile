@@ -41,6 +41,15 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: |
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps chromium; then
+              exit 0
+            fi
+            echo "install attempt $attempt failed; refreshing apt and retrying"
+            sudo apt-get update
+            sleep 15
+          done
+          exit 1
       - name: Test portfolio behavior
         run: npm test
