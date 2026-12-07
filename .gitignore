@@ -3,10 +3,6 @@
 # dependencies
 /node_modules
 
-# next.js
-/.next/
-/out/
-
 # misc
 .DS_Store
 *.pem
@@ -16,12 +12,6 @@ npm-debug.log*
 
 # env files (can opt-in for committing if needed)
 .env*
-
-# vercel
-.vercel
-
-# written by `next dev` when an AI coding agent runs it
-/AGENTS.md
 
 # Playwright test output
 /test-results/

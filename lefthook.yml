@@ -8,10 +8,8 @@ pre-commit:
           echo 'CRLF line endings found in the files above'; exit 1
         fi
     eslint:
-      glob: '**/*.{js,mjs,cjs,ts,mts,cts,tsx}'
+      glob: '**/*.{js,mjs,cjs}'
       run: ./node_modules/.bin/eslint -- {staged_files}
-    typecheck:
-      run: npm run typecheck
     python-lint:
       glob: '**/*.py'
       run: ruff check -- {staged_files}
@@ -19,7 +17,7 @@ pre-commit:
       glob: '**/*.py'
       run: ruff format --check -- {staged_files}
     prettier:
-      glob: '**/*.{css,js,json,md,mjs,ts,yml}'
+      glob: '**/*.{css,html,js,json,md,mjs,yml}'
       run: ./node_modules/.bin/prettier --check -- {staged_files}
 
 # Exact commit metadata checks, alongside existing checks.

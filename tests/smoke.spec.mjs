@@ -25,7 +25,7 @@ test('home page loads its sections and local assets without runtime errors', asy
   ]) {
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
   }
-  // The theme button appears after hydration, so its presence gates this check.
+  // The theme button appears once the page script has run.
   await expect(
     page.getByRole('button', { name: /Switch to .* theme/ })
   ).toBeVisible()

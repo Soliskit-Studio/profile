@@ -161,3 +161,141 @@ span {
   color: var(--text-tertiary);
   font-size: 13px;
 }
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Shared glass panel. Panels set --glass-radius and --glass-blur instead of
+   repeating these rules. */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur, 16px));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px));
+  border-radius: var(--glass-radius, 20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  margin: 16px 0;
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card {
+  padding: 28px;
+}
+
+.card:hover {
+  background: var(--glass-bg-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.header {
+  --glass-blur: 20px;
+  --glass-radius: 24px;
+  padding: 40px 28px;
+  text-align: center;
+}
+
+.header:hover {
+  background: var(--glass-bg-hover);
+}
+
+.profile-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  display: block;
+  margin: 16px auto;
+  border: 2px solid var(--photo-border);
+  box-shadow: var(--photo-shadow);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.nav {
+  --glass-radius: 16px;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-link {
+  padding: 8px 20px;
+  font-size: 14px;
+  font-variation-settings: 'wght' 500;
+  color: var(--nav-link-color);
+  border-radius: 10px;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav-link:hover {
+  background: var(--nav-link-hover-bg);
+  color: var(--nav-link-hover-color);
+}
+
+.footer {
+  --glass-blur: 12px;
+  --glass-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.footer p {
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--toggle-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--toggle-color);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+  z-index: 100;
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover {
+  background: var(--toggle-hover-bg);
+  transform: scale(1.08);
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-top: 72px;
+  }
+
+  .nav {
+    padding: 12px;
+  }
+
+  .nav-link {
+    padding: 8px 10px;
+  }
+}
