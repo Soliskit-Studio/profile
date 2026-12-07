@@ -8,8 +8,8 @@ A single-page portfolio in plain HTML, CSS and JavaScript, with no build step. T
 2. Clone this repository and enter it:
 
    ```bash
-   git clone https://github.com/soliskit/portfolio.git
-   cd portfolio
+   git clone https://github.com/Soliskit-Studio/profile.git
+   cd profile
    ```
 
 3. Install the locked development dependencies (they are used only for linting, formatting and tests) and start the local server:
