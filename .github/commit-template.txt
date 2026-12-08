@@ -21,6 +21,13 @@ Tags:
 # Never put private conversation references, secrets or personal details here.
 # Delete prompts and comments from the finished message.
 #
+# The credit checks reject a body line that starts with plain words followed
+# by a colon or an equals sign, unless the words are why, how or tags. Wrap
+# or reword such a line; a URL in that position still trips the rule.
+# They also reject credit trailers: co-authored-by, claude-session,
+# reviewed-by, signed-off-by, acked-by, tested-by, assisted-by or
+# generated-by, in any capitalization and written with spaces or hyphens.
+#
 # These verbs are choices, not words every commit must contain:
 # Create = Introduce something new, like a feature, test or dependency.
 # Remove = Take out something that exists, like a feature, test or dependency.
