@@ -12,6 +12,10 @@ CLASSES = (
 )
 
 
+# Paths that hold project code in this repository: the site itself and its tests.
+CODE_PREFIXES = ("public/", "tests/")
+
+
 def check(body, changed_paths, template):
     errors = []
     # Proposed restricted grammar: do not certify Markdown whose presentation
@@ -59,6 +63,12 @@ def check(body, changed_paths, template):
             errors.append("Do not repeat a selected class.")
         if "No Class Needed" in selected and len(selected) != 1:
             errors.append("No Class Needed cannot be combined with another class.")
+        code = [p for p in changed_paths if p.startswith(CODE_PREFIXES)]
+        if "No Class Needed" in selected and code:
+            errors.append(
+                "No Class Needed is for pull requests with no project code; "
+                "this one changes " + ", ".join(sorted(code)[:3]) + "."
+            )
     review = section(body, "Review questions")
     original = section(template, "Review questions")
 
