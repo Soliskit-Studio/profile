@@ -99,6 +99,7 @@ test('navigation reaches each section and contact points to the public email', a
   await expect(contact).toHaveCount(1)
   await expect(contact).toBeVisible()
   await expect(contact).toHaveAttribute('href', 'mailto:hello@davidsolis.me')
+  await expect(contact).toHaveCSS('text-decoration-line', 'underline')
   // Do not open the mail app or send a message.
 })
 
