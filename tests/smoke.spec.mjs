@@ -142,3 +142,51 @@ for (const scheme of /** @type {const} */ (['light', 'dark'])) {
     await expect(page.locator('html')).toHaveAttribute('data-theme', scheme)
   })
 }
+
+test('ignores an invalid saved theme and follows later system changes', async ({
+  page
+}) => {
+  await page.addInitScript(() => localStorage.setItem('theme', 'invalid'))
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/')
+  const root = page.locator('html')
+  const toggle = page.getByRole('button', { name: 'Switch to dark theme' })
+  await expect(toggle).toBeVisible()
+  await expect(root).not.toHaveAttribute('data-theme')
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect(root).toHaveCSS('color-scheme', 'light dark')
+  await expect(
+    page.getByRole('button', { name: 'Switch to light theme' })
+  ).toBeVisible()
+  await expect(page.locator('body')).toHaveCSS(
+    'color',
+    'rgba(255, 255, 255, 0.9)'
+  )
+})
+
+test('theme switching still works when reading and saving are denied', async ({
+  page
+}) => {
+  const errors = /** @type {string[]} */ ([])
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.addInitScript(() => {
+    Object.defineProperty(globalThis, 'localStorage', {
+      get() {
+        throw new DOMException('Storage denied in this test', 'SecurityError')
+      }
+    })
+  })
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Switch to light theme' }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await expect(
+    page.getByRole('button', { name: 'Switch to dark theme' })
+  ).toBeVisible()
+  await page.reload()
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme')
+  await expect(
+    page.getByRole('button', { name: 'Switch to light theme' })
+  ).toBeVisible()
+  expect(errors).toEqual([])
+})
