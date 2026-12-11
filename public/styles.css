@@ -19,7 +19,7 @@
   --text-primary: light-dark(rgba(0, 0, 0, 0.85), rgba(255, 255, 255, 0.9));
   --text-secondary: light-dark(rgba(0, 0, 0, 0.65), rgba(255, 255, 255, 0.75));
   --text-tertiary: light-dark(rgba(0, 0, 0, 0.58), rgba(255, 255, 255, 0.6));
-  --link-color: light-dark(#0066cc, rgba(120, 180, 255, 0.95));
+  --link-color: light-dark(#0066cc, rgba(125, 187, 255, 0.95));
   --link-hover: light-dark(#0050a0, rgba(160, 210, 255, 1));
   --glass-bg: light-dark(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.08));
   --glass-bg-hover: light-dark(
