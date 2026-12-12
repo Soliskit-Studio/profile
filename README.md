@@ -23,7 +23,7 @@ A single-page portfolio in plain HTML, CSS and JavaScript, with no build step. T
 
 No build step and no environment variables are needed.
 
-Optional: install [lefthook](https://lefthook.dev) (a separate tool, not an npm dependency here) and run `lefthook install` once in this clone to turn on the hooks in `lefthook.yml`. They check line endings, lint and format, and a `commit-msg` hook runs `.credit-guard/hook_entry.py commit-msg` (needs python3). To fill the commit editor with the Why, How and Tags template, run `git config --local commit.template .github/commit-template.txt`.
+To fill the commit editor with the Why, How and Tags template, run `git config --local commit.template .github/commit-template.txt`.
 
 ## Edit the site
 
