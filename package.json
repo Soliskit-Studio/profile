@@ -11,11 +11,6 @@
     "test": "playwright test",
     "lint": "eslint ."
   },
-  "prettier": {
-    "singleQuote": true,
-    "trailingComma": "none",
-    "semi": false
-  },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.0",
