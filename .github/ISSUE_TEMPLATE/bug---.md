@@ -26,6 +26,6 @@ Paste the code here.
 ```
 commit:  the Git commit of the site
 host:    where you ran the site
-Node.js: 26.x
+Node.js: version
 browser: name and version
 ```

@@ -1,11 +1,11 @@
-name: Build
+name: Test
 
 on:
   push:
     branches: [main]
   pull_request:
   schedule:
-    - cron: '20 7 * * 6'
+    - cron: '5 10 * * 6' # Saturdays 10:05 AM Los Angeles time
       timezone: 'America/Los_Angeles'
   workflow_dispatch:
 
@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -32,12 +32,16 @@ jobs:
           if git grep -Il "$(printf '\r')"; then
             echo 'CRLF line endings found in the files above'; exit 1
           fi
+      - name: Lint workflows and shell scripts
+        run: .github/scripts/lint-workflows.sh
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: package.json
       - run: npm ci
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
-      - run: pip install ruff==0.17.4
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.17.8
       - run: ruff check .
       - run: ruff format --check .
       - run: npm run lint
