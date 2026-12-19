@@ -4,7 +4,7 @@ A single-page portfolio in plain HTML, CSS and JavaScript, with no build step. T
 
 ## Run it locally
 
-1. Install a recent Node.js version (see `engines` in `package.json`), npm, and Python 3.
+1. Install the Node.js version pinned in `package.json` and Python 3.
 2. Clone this repository and enter it:
 
    ```bash
@@ -12,9 +12,10 @@ A single-page portfolio in plain HTML, CSS and JavaScript, with no build step. T
    cd profile
    ```
 
-3. Install the locked development dependencies (they are used only for linting, formatting and tests) and start the local server:
+3. Install the npm version pinned in `package.json` and the locked development dependencies, then start the local server. The dependencies are only used for linting, formatting and tests.
 
    ```bash
+   npm install --global "npm@$(node -p 'require("./package.json").engines.npm')"
    npm ci
    npm start
    ```
